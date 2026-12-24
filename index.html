@@ -6,7 +6,6 @@
     <title>A Little Surprise For You 🎀</title>
     <meta name="description" content="A little surprise filled with happiness, travel dreams and sweet wishes.">
     <link rel="stylesheet" href="style.css">
-
     <style>
         #killGame {
             max-width: 900px;
@@ -18,888 +17,193 @@
             text-align: center;
             box-shadow: 0 12px 35px #0002;
         }
-
         #killGame h2 { margin: 4px 0 8px; }
-
-        #killGame .kg-sub {
-            margin: 0 0 16px;
-            opacity: .9;
-        }
-
+        #killGame .kg-sub { margin: 0 0 16px; opacity: .9; }
         #killGame .kg-stats {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 12px 0;
+            display: flex; justify-content: center; gap: 10px;
+            flex-wrap: wrap; margin: 12px 0;
         }
-
         #killGame .kg-stat {
-            background: #ffffff18;
-            border: 1px solid #ffffff35;
-            border-radius: 30px;
-            padding: 8px 13px;
+            background: #ffffff18; border: 1px solid #ffffff35;
+            border-radius: 30px; padding: 8px 13px;
         }
-
         #killGame canvas {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 800/400;
-            border-radius: 15px;
-            background: #a9dce0;
-            touch-action: pan-y;
+            display: block; width: 100%; height: auto;
+            aspect-ratio: 800/400; border-radius: 15px;
+            background: #a9dce0; touch-action: pan-y;
         }
-
         #killGame .kg-message {
-            min-height: 48px;
-            padding: 12px 5px;
-            font-weight: 700;
-            color: #ffe0ef;
+            min-height: 48px; padding: 12px 5px;
+            font-weight: 700; color: #ffe0ef;
         }
-
         #killGame .kg-controls {
-            display: flex;
-            justify-content: center;
-            gap: 9px;
-            flex-wrap: wrap;
+            display: flex; justify-content: center;
+            gap: 9px; flex-wrap: wrap;
         }
-
         #killGame button {
-            border: 0;
-            border-radius: 12px;
-            padding: 12px 17px;
-            min-height: 46px;
-            font-weight: 800;
-            font-size: 15px;
-            cursor: pointer;
-            background: #ff8fbd;
-            color: #31172a;
+            border: 0; border-radius: 12px; padding: 12px 17px;
+            min-height: 46px; font-weight: 800; font-size: 15px;
+            cursor: pointer; background: #ff8fbd; color: #31172a;
         }
-
         #killGame button.kg-secondary {
-            background: #ffffff20;
-            color: white;
+            background: #ffffff20; color: white;
             border: 1px solid #ffffff50;
         }
-
-        #killGame .kg-help {
-            font-size: 13px;
-            opacity: .8;
-            margin: 12px 0 0;
-        }
-
+        #killGame .kg-help { font-size: 13px; opacity: .8; margin: 12px 0 0; }
         #killGame .kg-result {
-            display: none;
-            margin-top: 14px;
-            padding: 17px;
-            border-radius: 15px;
-            background: #ffffff18;
+            display: none; margin-top: 14px; padding: 17px;
+            border-radius: 15px; background: #ffffff18;
             border: 1px solid #ffffff40;
         }
-
-        #killGame .kg-result.show {
-            display: block;
+        #killGame .kg-result.show { display: block; }
+        #killGame .kg-result h3 { margin: 0 0 8px; color: #ffd5e7; }
+        #killGame .kg-sound-row {
+            display:flex; justify-content:center; gap:9px;
+            flex-wrap:wrap; margin: 10px 0 14px;
         }
-
-        #killGame .kg-result h3 {
-            margin: 0 0 8px;
-            color: #ffd5e7;
-        }
-
         @media(max-width:480px) {
-            #killGame {
-                padding: 14px;
-                margin: 22px 0;
-            }
-
-            #killGame button {
-                flex: 1 1 38%;
-            }
+            #killGame { padding: 14px; margin: 22px 0; }
+            #killGame button { flex: 1 1 38%; }
         }
     </style>
 </head>
-
 <body>
-
     <div class="background-hearts"></div>
 
     <!-- Welcome Page -->
     <header id="welcome">
-
         <div class="emoji">🎀🌸💗</div>
-
         <h1>A Little Surprise For You</h1>
-
-        <p class="subtitle">
-            A little happiness, just for you...
-        </p>
-
+        <p class="subtitle">A little happiness, just for you...</p>
         <p class="welcome-message">
             Hey Ananya! ❤️
             <br><br>
             Someone has created something special
             just to bring a beautiful smile to your face.
         </p>
-
-        <button onclick="startSurprise()">
-            Open Your Surprise 🎁
-        </button>
-
-        <p class="small-text">
-            Made with lots of good wishes 💗
-        </p>
-
+        <button onclick="startSurprise()">Open Your Surprise 🎁</button>
+        <p class="small-text">Made with lots of good wishes 💗</p>
     </header>
-
 
     <!-- Main Website -->
     <main id="mainContent" class="hidden">
-
-        <!-- Introduction -->
         <section class="intro">
-
             <div class="emoji">🌷🦋</div>
-
             <h2>Hey Ananya! ❤️</h2>
-
             <p>
                 Welcome to your little happy place.
                 I hope this small surprise makes your
                 day a little more beautiful.
             </p>
-
         </section>
 
-
-        <!-- Travel Section -->
         <section class="travel">
-
             <div class="emoji">✈️🌍</div>
-
             <h2>Your Beautiful Travel Dreams</h2>
-
             <p>
                 The world is full of beautiful places.
                 May you explore every place your heart dreams of.
             </p>
-
             <div class="travel-card">
-
                 <div class="emoji">🏔️</div>
-
                 <h3>Mountains</h3>
-
-                <p>
-                    Peaceful mountains, beautiful views
-                    and unforgettable memories.
-                </p>
-
+                <p>Peaceful mountains, beautiful views and unforgettable memories.</p>
             </div>
-
             <div class="travel-card">
-
                 <div class="emoji">🌊</div>
-
                 <h3>Beaches</h3>
-
-                <p>
-                    Beautiful beaches, ocean waves
-                    and peaceful sunsets.
-                </p>
-
+                <p>Beautiful beaches, ocean waves and peaceful sunsets.</p>
             </div>
-
             <div class="travel-card">
-
                 <div class="emoji">🌳</div>
-
                 <h3>Nature</h3>
-
-                <p>
-                    Green forests, fresh air
-                    and beautiful natural places.
-                </p>
-
+                <p>Green forests, fresh air and beautiful natural places.</p>
             </div>
-
         </section>
 
-
-        <!-- Ice Cream Section -->
         <section class="icecream">
-
             <div class="emoji">🍦🍫</div>
-
             <h2>Something Sweet For You</h2>
-
             <h3>Belgian Chocolate Ice Cream</h3>
-
-            <p>
-                A little sweetness can make
-                an ordinary day special.
-            </p>
-
-            <p>
-                And I hope you always get
-                your favourite ice cream! 💗
-            </p>
-
+            <p>A little sweetness can make an ordinary day special.</p>
+            <p>And I hope you always get your favourite ice cream! 💗</p>
         </section>
 
-
-        <!-- Special Message -->
         <section class="message">
-
             <div class="emoji">💌🌸</div>
-
             <h2>A Little Message For You</h2>
-
             <p>
                 All I want to say is...
                 <br><br>
-
                 Keep smiling and keep laughing,
                 because your smile is the sweetest
                 thing in this world. ❤️
-
                 <br><br>
-
                 I never want that beautiful smile
                 to disappear.
-
                 <br><br>
-
                 So always stay happy,
                 keep exploring beautiful places,
                 enjoy your favourite ice cream
                 and never stop being yourself.
-
                 <br><br>
-
-                <strong>
-                    So, Always Keep Smiling, Ananya! 😊
-                </strong>
+                <strong>So, Always Keep Smiling, Ananya! 😊</strong>
             </p>
-
         </section>
 
-
-        <!-- Final Surprise -->
         <section class="final-surprise">
-
             <div class="emoji">🦋🌷💗</div>
-
             <h2>One Last Thing...</h2>
-
             <p>
                 You deserve all the happiness
                 and beautiful moments in this world.
-
                 <br><br>
-
                 Keep smiling.
                 Keep laughing.
                 Keep shining.
-
                 <br><br>
-
                 <strong>Stay Happy, Ananya! ❤️</strong>
             </p>
-
             <div class="emoji">🎀🌸</div>
-
         </section>
-
 
         <!-- ANANYA VS SHUBHAM GAME -->
         <section id="killGame">
-
-            <div style="font-size:30px">
-                🎮 💗 🔥
-            </div>
-
+            <div style="font-size:30px">🎮 💗 🔥</div>
             <h2>ANANYA vs SHUBHAM</h2>
-
-            <p class="kg-sub">
-                The Kill Stealer Challenge 😂
-            </p>
-
-            <p>
-                शुभम, अनन्या के kills चुराओ और उससे बचकर भागो!
-            </p>
+            <p class="kg-sub">The Kill Stealer Challenge 😂</p>
+            <p>Shubham, steal Ananya's kills and run away from her!</p>
 
             <div class="kg-stats">
-
-                <span class="kg-stat">
-                    💥 Steals:
-                    <b id="kgScore">0</b> / 5
-                </span>
-
-                <span class="kg-stat">
-                    😡 गुस्सा:
-                    <b id="kgAnger">0</b>%
-                </span>
-
-                <span class="kg-stat">
-                    ❤️ मौके:
-                    <b id="kgLives">3</b>
-                </span>
-
+                <span class="kg-stat">💥 Steals: <b id="kgScore">0</b> / 5</span>
+                <span class="kg-stat">😡 Anger: <b id="kgAnger">0</b>%</span>
+                <span class="kg-stat">❤️ Lives: <b id="kgLives">3</b></span>
             </div>
 
-            <canvas
-                id="kgArena"
-                width="800"
-                height="400"
-                aria-label="Ananya and Shubham game arena">
-            </canvas>
+            <canvas id="kgArena" width="800" height="400"
+                aria-label="Ananya and Shubham game arena"></canvas>
 
-            <div
-                class="kg-message"
-                id="kgMessage"
-                aria-live="polite">
-                गेम शुरू करो! अनन्या के पास जाकर उसका kill चुराओ। 😈
+            <div class="kg-message" id="kgMessage" aria-live="polite">
+                Start the game! Get close to Ananya and steal her kill. 😈
             </div>
 
             <div class="kg-controls">
+                <button type="button" class="kg-secondary" id="kgLeft">◀ LEFT</button>
+                <button type="button" id="kgSteal">💥 STEAL THE KILL!</button>
+                <button type="button" class="kg-secondary" id="kgRight">RIGHT ▶</button>
+                <button type="button" class="kg-secondary" id="kgStart">▶ START / RESTART</button>
+            </div>
 
-                <button
-                    type="button"
-                    class="kg-secondary"
-                    id="kgLeft">
-                    ◀ बाएँ
-                </button>
-
-                <button
-                    type="button"
-                    id="kgSteal">
-                    💥 Kill चुराओ!
-                </button>
-
-                <button
-                    type="button"
-                    class="kg-secondary"
-                    id="kgRight">
-                    दाएँ ▶
-                </button>
-
-                <button
-                    type="button"
-                    class="kg-secondary"
-                    id="kgStart">
-                    ▶ शुरू / रीस्टार्ट
-                </button>
-
+            <div class="kg-sound-row">
+                <button type="button" class="kg-secondary" id="kgSoundToggle"
+                    aria-pressed="true">🔊 SOUND ON</button>
             </div>
 
             <p class="kg-help">
-                मोबाइल पर बाएँ/दाएँ बटन दबाकर चलो।
-                कंप्यूटर पर ← और → दबाओ।
-                अनन्या के पास पहुँचकर Kill चुराओ दबाओ।
+                On mobile, use the LEFT and RIGHT buttons to move.
+                On a computer, press ← and →.
+                Get close to Ananya and press STEAL THE KILL.
             </p>
 
-            <div
-                class="kg-result"
-                id="kgResult"
-                aria-live="polite">
-
-                <h3 id="kgResultTitle">
-                    अनन्या ने पकड़ लिया! ❤️
-                </h3>
-
-                <p id="kgResultText">
-                    एक बार पकड़ लिया तो ज़िंदगी भर छोड़ नहीं सकते —
-                    हमेशा साथ रहना पड़ेगा। 💞
-                </p>
-
-                <button type="button" id="kgAgain">
-                    फिर से खेलें
-                </button>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>
-            Made with ❤️ and lots of good wishes.
-        </p>
-
-        <p>
-            A Little Surprise For You 🎀
-        </p>
-
-    </footer>
-
-
-    <!-- Existing Website JavaScript -->
-    <script src="script.js"></script>
-
-
-    <!-- GAME JAVASCRIPT -->
-    <script>
-
-    (() => {
-
-        const canvas = document.getElementById('kgArena');
-
-        if (!canvas) return;
-
-        const ctx = canvas.getContext('2d');
-
-        const el = id => document.getElementById(id);
-
-        let player, girl, score, anger, lives;
-        let running, keys, raf, grace;
-
-
-        function updateStats() {
-
-            el('kgScore').textContent = score;
-
-            el('kgAnger').textContent = Math.round(anger);
-
-            el('kgLives').textContent = lives;
-
-        }
-
-
-        function say(text) {
-
-            el('kgMessage').textContent = text;
-
-        }
-
-
-        function reset() {
-
-            cancelAnimationFrame(raf);
-
-            player = {x:115, y:318};
-
-            girl = {x:675, y:318};
-
-            score = 0;
-            anger = 0;
-            lives = 3;
-            grace = 0;
-
-            keys = {
-                left:false,
-                right:false
-            };
-
-            running = true;
-
-            el('kgResult').classList.remove('show');
-
-            updateStats();
-
-            say(
-                'अनन्या enemy को निशाना बना रही है… मौका मिलते ही kill चुरा लो! 😈'
-            );
-
-            draw();
-
-            raf = requestAnimationFrame(loop);
-
-        }
-
-
-        function character(x, y, color, name, angry) {
-
-            ctx.fillStyle = color;
-
-            ctx.beginPath();
-
-            ctx.arc(
-                x,
-                y-48,
-                17,
-                0,
-                Math.PI*2
-            );
-
-            ctx.fill();
-
-            ctx.fillStyle = '#30233c';
-
-            ctx.fillRect(
-                x-14,
-                y-30,
-                28,
-                34
-            );
-
-            ctx.strokeStyle = '#30233c';
-
-            ctx.lineWidth = 8;
-
-            ctx.lineCap = 'round';
-
-            ctx.beginPath();
-
-            ctx.moveTo(x-8,y+3);
-
-            ctx.lineTo(x-13,y+23);
-
-            ctx.moveTo(x+8,y+3);
-
-            ctx.lineTo(x+13,y+23);
-
-            ctx.stroke();
-
-            ctx.fillStyle = '#fff';
-
-            ctx.font = 'bold 15px system-ui';
-
-            ctx.textAlign = 'center';
-
-            ctx.fillText(name,x,y+43);
-
-            if (angry) {
-
-                ctx.font = '22px system-ui';
-
-                ctx.fillText('💢',x+26,y-62);
-
-            }
-
-        }
-
-
-        function draw() {
-
-            ctx.clearRect(0,0,800,400);
-
-            const sky = ctx.createLinearGradient(
-                0,0,0,400
-            );
-
-            sky.addColorStop(0,'#91d6e3');
-
-            sky.addColorStop(1,'#e1efc9');
-
-            ctx.fillStyle = sky;
-
-            ctx.fillRect(0,0,800,400);
-
-            ctx.fillStyle = '#80b987';
-
-            ctx.beginPath();
-
-            ctx.moveTo(0,275);
-
-            ctx.quadraticCurveTo(
-                180,190,
-                350,275
-            );
-
-            ctx.quadraticCurveTo(
-                580,180,
-                800,270
-            );
-
-            ctx.lineTo(800,400);
-
-            ctx.lineTo(0,400);
-
-            ctx.fill();
-
-            ctx.fillStyle = '#557c55';
-
-            ctx.fillRect(0,345,800,55);
-
-            ctx.fillStyle = '#d7bd85';
-
-            ctx.fillRect(0,342,800,7);
-
-            ctx.fillStyle = '#fff';
-
-            ctx.font = 'bold 17px system-ui';
-
-            ctx.textAlign = 'left';
-
-            ctx.fillText(
-                'भागो शुभम! अनन्या आ रही है!',
-                18,
-                28
-            );
-
-            ctx.font = '29px system-ui';
-
-            ctx.textAlign = 'center';
-
-            ctx.fillText('💎',400,285);
-
-            character(
-                player.x,
-                player.y,
-                '#f2a24d',
-                'SHUBHAM',
-                false
-            );
-
-            character(
-                girl.x,
-                girl.y,
-                '#ed70a9',
-                'ANANYA',
-                anger>15
-            );
-
-        }
-
-
-        function finish(caught) {
-
-            running = false;
-
-            cancelAnimationFrame(raf);
-
-            el('kgResult').classList.add('show');
-
-            if (caught) {
-
-                el('kgResultTitle').textContent =
-                    'अनन्या ने पकड़ लिया! ❤️';
-
-                el('kgResultText').textContent =
-                    'अच्छा ठीक है, मुझे पकड़ लो… एक बार पकड़ लिया तो ज़िंदगी भर छोड़ नहीं सकते — हमेशा साथ रहना पड़ेगा। 💞';
-
-                say(
-                    'अनन्या ने शुभम को पकड़ लिया! ❤️'
-                );
-
-            } else {
-
-                el('kgResultTitle').textContent =
-                    'शुभम बच निकला! 😂';
-
-                el('kgResultText').textContent =
-                    'Congratulations Shubham! लेकिन Ananya अभी भी तुमसे नाराज़ है! 😂❤️';
-
-                say(
-                    'पाँच kills! शुभम आज बच निकला! 🏆'
-                );
-
-            }
-
-        }
-
-
-        function steal() {
-
-            if (!running) return;
-
-            if (Math.abs(player.x-girl.x) < 175) {
-
-                score++;
-
-                anger = Math.min(100,anger+20);
-
-                girl.x = Math.max(
-                    65,
-                    girl.x-28
-                );
-
-                const lines = [
-
-                    'SHUBHAM! फिर से मेरा Kill चुरा लिया?! 😡',
-
-                    'अरे! वो मेरा kill था! वापस दो! 😂',
-
-                    'आज तुम्हें नहीं छोड़ूँगी! 💢',
-
-                    'शुभम, अब तो मैं बहुत गुस्सा हूँ! 😤'
-
-                ];
-
-                say(lines[(score-1)%lines.length]);
-
-                updateStats();
-
-                if (score>=5) {
-
-                    finish(false);
-
-                    return;
-
-                }
-
-            } else {
-
-                say(
-                    'थोड़ा और पास जाओ, तभी kill चुरा पाओगे! 😄'
-                );
-
-            }
-
-        }
-
-
-        function loop() {
-
-            if (!running) return;
-
-            if (keys.left) {
-                player.x -= 4.2;
-            }
-
-            if (keys.right) {
-                player.x += 4.2;
-            }
-
-            player.x = Math.max(
-                35,
-                Math.min(765,player.x)
-            );
-
-            if (anger>0) {
-
-                const speed = 1.05 + anger/34;
-
-                const distance = player.x-girl.x;
-
-                if (Math.abs(distance)>48) {
-
-                    girl.x += Math.sign(distance)*speed;
-
-                } else if (grace<=0) {
-
-                    lives--;
-
-                    grace = 100;
-
-                    anger = Math.max(
-                        0,
-                        anger-18
-                    );
-
-                    updateStats();
-
-                    say(
-                        'अनन्या ने तुम्हें पकड़ लिया! एक मौका कम… 😵'
-                    );
-
-                    if (lives<=0) {
-
-                        draw();
-
-                        finish(true);
-
-                        return;
-
-                    }
-
-                }
-
-            }
-
-            if (grace>0) grace--;
-
-            draw();
-
-            raf = requestAnimationFrame(loop);
-
-        }
-
-
-        function holdButton(id,direction) {
-
-            const button = el(id);
-
-            button.addEventListener(
-                'pointerdown',
-                e => {
-                    e.preventDefault();
-                    keys[direction] = true;
-                }
-            );
-
-            [
-                'pointerup',
-                'pointerleave',
-                'pointercancel'
-            ].forEach(type => {
-
-                button.addEventListener(
-                    type,
-                    () => {
-                        keys[direction] = false;
-                    }
-                );
-
-            });
-
-        }
-
-
-        holdButton('kgLeft','left');
-
-        holdButton('kgRight','right');
-
-
-        el('kgSteal').addEventListener(
-            'click',
-            steal
-        );
-
-        el('kgStart').addEventListener(
-            'click',
-            reset
-        );
-
-        el('kgAgain').addEventListener(
-            'click',
-            reset
-        );
-
-
-        window.addEventListener('keydown',e => {
-
-            if (e.key==='ArrowLeft') {
-                keys.left=true;
-                e.preventDefault();
-            }
-
-            if (e.key==='ArrowRight') {
-                keys.right=true;
-                e.preventDefault();
-            }
-
-            if (e.code==='Space' && running) {
-                e.preventDefault();
-                steal();
-            }
-
-        });
-
-
-        window.addEventListener('keyup',e => {
-
-            if (e.key==='ArrowLeft') {
-                keys.left=false;
-            }
-
-            if (e.key==='ArrowRight') {
-                keys.right=false;
-            }
-
-        });
-
-
-        reset();
-
-    })();
-
-    </script>
-
-</body>
-</html>
+            <div class="kg-result" id="kgResult" aria-live="polite">
+                <h3 id="kgResultTitle">An
