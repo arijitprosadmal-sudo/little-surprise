@@ -191,7 +191,7 @@
                 <button type="button" class="kg-secondary" id="kgLeft">◀ LEFT</button>
                 <button type="button" id="kgSteal">💥 STEAL THE KILL!</button>
                 <button type="button" class="kg-secondary" id="kgRight">RIGHT ▶</button>
-                <button type="button" class="kg-secondary" id="kgStart">▶ START / RESTART</button>
+                <button type="button" id="kgStart">▶ START / RESTART</button>
             </div>
 
             <div class="kg-sound-row">
@@ -206,4 +206,77 @@
             </p>
 
             <div class="kg-result" id="kgResult" aria-live="polite">
-                <h3 id="kgResultTitle">An
+                <h3 id="kgResultTitle">Ananya caught you! ❤️</h3>
+                <p id="kgResultText">
+                    Once she catches you, she won't let you go — you'll have to stay together forever. 💞
+                </p>
+                <button type="button" id="kgAgain">PLAY AGAIN</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ and lots of good wishes.</p>
+        <p>A Little Surprise For You 🎀</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- GAME + SOUND EFFECTS -->
+    <script>
+    (() => {
+        const canvas = document.getElementById('kgArena');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        const el = id => document.getElementById(id);
+
+        let player, girl, score, anger, lives;
+        let running = false, keys = {left:false, right:false}, raf = 0, grace = 0;
+        let audioCtx = null, soundOn = true, musicTimer = null;
+        let lastFootstep = 0, lastChase = 0, lastAngerLevel = 0;
+
+        function audioReady() {
+            if (!soundOn) return false;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return false;
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return true;
+        }
+
+        function tone(freq, duration, type='sine', volume=0.045, delay=0) {
+            if (!audioReady()) return;
+            const start = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.03);
+        }
+
+        function noise(duration=0.12, volume=0.025) {
+            if (!audioReady()) return;
+            const length = Math.floor(audioCtx.sampleRate * duration);
+            const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i=0; i<length; i++) data[i] = (Math.random()*2-1) * (1-i/length);
+            const source = audioCtx.createBufferSource();
+            const gain = audioCtx.createGain();
+            source.buffer = buffer;
+            gain.gain.value = volume;
+            source.connect(gain);
+            gain.connect(audioCtx.destination);
+            source.start();
+        }
+
+        const sfx = {
+            click: () => tone(650, .07, 'square', .025),
+            start: () => { tone(440,.12); tone(660,.16,'sine',.04,.13); tone(880,.2,'sine',.04,.29); },
+            step: () => { noise(.055,.018); tone(10
