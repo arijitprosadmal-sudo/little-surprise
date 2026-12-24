@@ -1,1 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap');
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ed, #fce4f5, #e9e2ff);
+    color: #75445c;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Welcome Page */
+
+header {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 8vw, 65px);
+    color: #e75480;
+    margin: 20px 0;
+    text-shadow: 2px 3px 12px #ffc0d5;
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #e75480;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #d85c89;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #795267;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.welcome-message {
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+.small-text {
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* Buttons */
+
+button {
+    background: linear-gradient(45deg, #ff75a5, #e75480);
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 28px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px #e8a2bf;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px #e75480;
+}
+
+/* Main Sections */
+
+section {
+    padding: 45px 25px;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(220,100,150,0.15);
+    transition: 0.4s;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(220,100,150,0.25);
+}
+
+/* Emoji */
+
+.emoji {
+    font-size: 52px;
+    margin-bottom: 20px;
+    animation: gentleBounce 3s infinite;
+}
+
+/* Travel Cards */
+
+.travel-card {
+    background: linear-gradient(135deg, #fff0f6, #f9e9ff);
+    margin: 22px 0;
+    padding: 25px;
+    border-radius: 22px;
+    border: 1px solid #ffd1e2;
+    transition: 0.4s;
+}
+
+.travel-card:hover {
+    transform: scale(1.04);
+    background: #ffe7f0;
+}
+
+/* Ice Cream Section */
+
+.icecream {
+    background: linear-gradient(135deg, #fff0f4, #f8e5ff);
+}
+
+/* Special Message */
+
+.message {
+    background: linear-gradient(135deg, #fff5f8, #fce7f4);
+    border: 2px solid #ffd0e2;
+}
+
+.message strong,
+.final-surprise strong {
+    color: #df5184;
+    font-size: 17px;
+}
+
+/* Final Surprise */
+
+.final-surprise {
+    background: linear-gradient(135deg, #ffe5ef, #f1e3ff);
+}
+
+/* Hidden Content */
+
+.hidden {
+    display: none;
+}
+
+/* Footer */
+
+footer {
+    padding: 40px 15px;
+    color: #d94f83;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: float 8s linear forwards;
+    z-index: 100;
+}
+
+/* Animations */
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    section {
+        width: 92%;
+        padding: 35px 20px;
+    }
+
+    .emoji {
+        font-size: 43px;
+    }
+
+    button {
+        padding: 13px 25px;
+    }
+}
