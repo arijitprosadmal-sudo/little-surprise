@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>A Little Surprise For You 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe4ec, #fce1f5, #e8e1ff);
+    color: #75445c;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 70px 15px 45px;
+}
+
+h1 {
+    color: #d94f83;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d94f83;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+button {
+    background: #e875a1;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-top: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e6a1bc;
+}
+
+section {
+    padding: 45px 20px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.65);
+    border-radius: 25px;
+    box-shadow: 0 5px 20px #e8bad0;
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    margin: 15px 0;
+    padding: 20px;
+    background: #fff4f8;
+    border-radius: 18px;
+}
+
+footer {
+    padding: 40px 15px;
+    color: #d94f83;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 8s linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<header id="welcome">
+    <div class="emoji">🎀🌸💗</div>
+
+    <h1>A Little Surprise For You</h1>
+
+    <p>Hey Ananya! 💕</p>
+
+    <p>
+        Someone has created a little surprise<br>
+        just to bring a smile to your face.
+    </p>
+
+    <button onclick="startSurprise()">
+        Open Your Surprise 🎁
+    </button>
+</header>
+
+<div id="mainContent" class="hidden">
+
+<section>
+    <div class="emoji">🌷🦋</div>
+    <h2>Hey Ananya! ❤️</h2>
+    <p>
+        Welcome to your little happy place.
+        I hope this small surprise makes
+        your day a little more beautiful.
+    </p>
+</section>
+
+<section>
+    <div class="emoji">✈️🌍</div>
+    <h2>Your Travel Dreams</h2>
+
+    <div class="card">
+        <h3>🏔️ Mountains</h3>
+        <p>May you explore beautiful mountains
+        and enjoy peaceful moments.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌊
