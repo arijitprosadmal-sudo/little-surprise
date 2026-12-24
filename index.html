@@ -1,155 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A Little Surprise For You 🎀</title>
+    <title>A Little Surprise For You 🎀</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <meta name="description" content="A little surprise filled with happiness, travel dreams and sweet wishes.">
 
-body {
-    font-family: Georgia, serif;
-    background: linear-gradient(135deg, #ffe4ec, #fce1f5, #e8e1ff);
-    color: #75445c;
-    text-align: center;
-    overflow-x: hidden;
-}
-
-header {
-    padding: 70px 15px 45px;
-}
-
-h1 {
-    color: #d94f83;
-    font-size: 35px;
-    margin-bottom: 20px;
-}
-
-h2 {
-    color: #d94f83;
-    margin-bottom: 18px;
-}
-
-p {
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-button {
-    background: #e875a1;
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 30px;
-    font-size: 16px;
-    margin-top: 25px;
-    cursor: pointer;
-    box-shadow: 0 5px 15px #e6a1bc;
-}
-
-section {
-    padding: 45px 20px;
-    margin: 20px auto;
-    width: 90%;
-    max-width: 650px;
-    background: rgba(255,255,255,0.65);
-    border-radius: 25px;
-    box-shadow: 0 5px 20px #e8bad0;
-}
-
-.emoji {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.hidden {
-    display: none;
-}
-
-.card {
-    margin: 15px 0;
-    padding: 20px;
-    background: #fff4f8;
-    border-radius: 18px;
-}
-
-footer {
-    padding: 40px 15px;
-    color: #d94f83;
-}
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    pointer-events: none;
-    animation: float 8s linear forwards;
-    z-index: 10;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% { opacity: 1; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-html {
-    scroll-behavior: smooth;
-}
-</style>
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header id="welcome">
-    <div class="emoji">🎀🌸💗</div>
+    <!-- Floating Background -->
+    <div class="background-hearts"></div>
 
-    <h1>A Little Surprise For You</h1>
+    <!-- Welcome Page -->
+    <header id="welcome">
 
-    <p>Hey Ananya! 💕</p>
+        <div class="emoji">🎀🌸💗</div>
 
-    <p>
-        Someone has created a little surprise<br>
-        just to bring a smile to your face.
-    </p>
+        <h1>A Little Surprise For You</h1>
 
-    <button onclick="startSurprise()">
-        Open Your Surprise 🎁
-    </button>
-</header>
+        <p class="subtitle">A little happiness, just for you...</p>
 
-<div id="mainContent" class="hidden">
+        <p class="welcome-message">
+            Hey Ananya! ❤️
+            <br><br>
+            Someone has created something special
+            just to bring a beautiful smile to your face.
+        </p>
 
-<section>
-    <div class="emoji">🌷🦋</div>
-    <h2>Hey Ananya! ❤️</h2>
-    <p>
-        Welcome to your little happy place.
-        I hope this small surprise makes
-        your day a little more beautiful.
-    </p>
-</section>
+        <button onclick="startSurprise()">
+            Open Your Surprise 🎁
+        </button>
 
-<section>
-    <div class="emoji">✈️🌍</div>
-    <h2>Your Travel Dreams</h2>
+        <p class="small-text">Made with lots of good wishes 💗</p>
 
-    <div class="card">
-        <h3>🏔️ Mountains</h3>
-        <p>May you explore beautiful mountains
-        and enjoy peaceful moments.</p>
-    </div>
+    </header>
 
-    <div class="card">
-        <h3>🌊
+
+    <!-- Main Website -->
+    <main id="mainContent" class="hidden">
+
+        <!-- Introduction -->
+        <section class="intro">
+
+            <div class="emoji">🌷🦋</div>
+
+            <h2>Hey Ananya! ❤️</h2>
+
+            <p>
+                Welcome to your little happy place.
+                I hope this small surprise makes your
+                day a little more beautiful.
+            </p>
+
+        </section>
+
+
+        <!-- Travel Section -->
+        <section class="travel">
+
+            <div class="emoji">✈️🌍</div>
+
+            <h2>Your Beautiful Travel Dreams</h2>
+
+            <p>
+                The world is full of beautiful places.
+                May you explore every place your heart dreams of.
+            </p>
+
+            <div class="travel-card">
+
+                <div class="emoji">🏔️</div>
+
+                <h3>Mountains</h3>
+
+                <p>
+                    Peaceful mountains, beautiful views
+                    and unforgettable memories.
+                </p>
+
+            </div>
+
+
+            <div class="travel-card">
+
+                <div class="emoji">🌊</div>
+
+                <h3>Beaches</h3>
+
+                <p>
+                    Beautiful beaches, ocean waves
+                    and peaceful sunsets.
+                </p>
+
+            </div>
+
+
+            <div class="travel-card">
+
+                <div class="emoji">🌳</div>
+
+                <h3>Nature</h3>
+
+                <p>
+                    Green forests, fresh air
+                    and beautiful natural places.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Ice Cream Section -->
+        <section class="icecream">
+
+            <div class="emoji">🍦🍫</div>
+
+            <h2>Something Sweet For You</h2>
+
+            <h3>Belgian Chocolate Ice Cream</h3>
+
+            <p>
+                A little sweetness can make
+                an ordinary day special.
+            </p>
+
+            <p>
+                And I hope you always get
+                your favourite ice cream! 💗
+            </p>
+
+        </section>
+
+
+        <!-- Special Message -->
+        <section class="message">
+
+            <div class="emoji">💌🌸</div>
+
+            <h2>A Little Message For You</h2>
+
+            <p>
+                All I want to say is...
+                <br><br>
+
+                Keep smiling and keep laughing,
+                because your smile is the sweetest
+                thing in this world. ❤️
+
+                <br><br>
+
+                I never want that beautiful smile
+                to disappear.
+
+                <br><br>
+
+                So always stay happy,
+                keep exploring beautiful places,
+                enjoy your favourite ice cream
+                and never stop being yourself.
+
+                <br><br>
+
+                <strong>
+                    So, Always Keep Smiling, Ananya! 😊
+                </strong>
+
+            </p>
+
+        </section>
+
+
+        <!-- Final Surprise -->
+        <section class="final-surprise">
+
+            <div class="emoji">🦋🌷💗</div>
+
+            <h2>One Last Thing...</h2>
+
+            <p>
+                You deserve all the happiness
+                and beautiful moments in this world.
+                <br><br>
+
+                Keep smiling.
+                Keep laughing.
+                Keep shining.
+                <br><br>
+
+                <strong>Stay Happy, Ananya! ❤️</strong>
+            </p>
+
+            <div class="emoji">🎀🌸</div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Made with ❤️ and lots of good wishes.
+        </p>
+
+        <p>
+            A Little Surprise For You 🎀
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript Connection -->
+    <script src="script.js"></script>
+
+</body>
+</html>
